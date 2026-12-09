@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { useListe, useTextes } from '../content/ContenuProvider'
 import Lien from './Lien'
 import Lignes from './Lignes'
+import { rouvrirBandeau } from '../lib/analytics'
 
 const LIEN = 'text-white/70 hover:text-green-accent transition-colors text-sm font-inter'
 
@@ -49,14 +50,17 @@ export default function Footer() {
               {textes['pied.rdv']}
             </Lien>
           )}
-          {legal.length > 0 && (
-            <div className="mt-2 flex flex-col gap-3">
+          <div className="mt-2 flex flex-col gap-3">
+            {legal.length > 0 && (
               <h4 className="font-poppins font-bold text-xs tracking-widest text-white/40 uppercase">{textes['pied.legal.titre']}</h4>
-              {legal.map(({ label, lien }, i) => (
-                <Lien key={i} href={lien} className={LIEN}>{label}</Lien>
-              ))}
-            </div>
-          )}
+            )}
+            {legal.map(({ label, lien }, i) => (
+              <Lien key={i} href={lien} className={LIEN}>{label}</Lien>
+            ))}
+            <button type="button" onClick={rouvrirBandeau} className={LIEN + ' text-left'}>
+              Gestion des cookies
+            </button>
+          </div>
         </div>
 
       </div>

@@ -65,7 +65,8 @@ export const PARAGRAPHES = [
     titre: 'Données personnelles',
     defaut:
       "Ce site ne comporte aucun formulaire de collecte et ne dépose aucun cookie de mesure " +
-      "d'audience ou de publicité. Aucune donnée personnelle n'est collectée à votre insu lors " +
+      "d'audience sans votre accord (voir la section « Mesure d'audience »). Aucun cookie " +
+      "publicitaire n'est utilisé. Aucune donnée personnelle n'est collectée à votre insu lors " +
       "de la simple consultation des pages.\n\n" +
       "Si vous écrivez à l'adresse e-mail indiquée ci-dessus, les informations transmises servent " +
       "uniquement à répondre à votre demande et ne sont ni cédées ni utilisées à d'autres fins.\n\n" +
@@ -75,6 +76,22 @@ export const PARAGRAPHES = [
       "disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition " +
       "sur les données vous concernant. Pour l'exercer, écrivez à l'adresse e-mail indiquée " +
       "ci-dessus. Vous pouvez également introduire une réclamation auprès de la CNIL (www.cnil.fr).",
+  },
+  {
+    cle: 'ml.analytics',
+    titre: "Mesure d'audience (Google Analytics)",
+    defaut:
+      "Ce site utilise Google Analytics 4, un outil de Google Ireland Ltd., pour mesurer sa " +
+      "fréquentation : pages vues, durée de visite, provenance et type d'appareil. Ces " +
+      "statistiques servent uniquement à améliorer le site.\n\n" +
+      "L'outil ne se charge que si vous cliquez sur « Accepter » dans le bandeau. Refuser n'a " +
+      "aucune conséquence sur votre navigation. Si vous acceptez, deux cookies, _ga et _ga_*, " +
+      "sont déposés sur votre appareil et conservés 13 mois au maximum. Votre choix est mémorisé " +
+      "6 mois, puis le bandeau vous le redemande.\n\n" +
+      "Vous pouvez changer d'avis à tout moment avec le lien « Gestion des cookies » en bas de " +
+      "chaque page.\n\n" +
+      "Les données peuvent être transférées aux États-Unis, dans le cadre du Data Privacy " +
+      "Framework. L'adresse IP n'est pas conservée par Google Analytics 4.",
   },
   {
     cle: 'ml.facebook',
