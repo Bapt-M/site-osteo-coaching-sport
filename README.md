@@ -2,6 +2,8 @@
 
 Website built for a real client — Emmanuel Krieger, osteopath and sports coach. Live in production, with a separate demo environment and continuous deployment.
 
+![Home page of osteo-et-coaching-du-sport.com](docs/apercu-accueil.jpg)
+
 🌐 **[osteo-et-coaching-du-sport.com](https://osteo-et-coaching-du-sport.com)** · demo: [demonstration.osteo-et-coaching-du-sport.com](https://demonstration.osteo-et-coaching-du-sport.com)
 
 ## About the project
