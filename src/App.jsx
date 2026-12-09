@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import Histoire from './pages/Histoire'
@@ -11,6 +11,8 @@ import MentionsLegales from './pages/MentionsLegales'
 import Navbar from './components/Navbar'
 import ScrollManager from './components/ScrollManager'
 import Footer from './components/Footer'
+import BandeauCookies from './components/BandeauCookies'
+import { initialiser, envoyerPageVue } from './lib/analytics'
 import { ContenuProvider } from './content/ContenuProvider'
 import useSeo from './hooks/useSeo'
 
@@ -19,8 +21,13 @@ const Admin = lazy(() => import('./pages/Admin'))
 
 /** L'administration a sa propre mise en page : ni barre de navigation, ni pied de page. */
 function Site() {
-  const admin = useLocation().pathname.startsWith('/admin')
+  const location = useLocation()
+  const admin = location.pathname.startsWith('/admin')
   useSeo()
+  useEffect(() => initialiser(), [])
+  useEffect(() => {
+    envoyerPageVue(location.pathname + location.search)
+  }, [location.pathname, location.search])
   return (
     <>
       {!admin && <Navbar />}
@@ -40,6 +47,7 @@ function Site() {
         } />
       </Routes>
       {!admin && <Footer />}
+      {!admin && <BandeauCookies />}
     </>
   )
 }
